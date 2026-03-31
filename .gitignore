@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+backend/.venv/
+
+# Node
+frontend/node_modules/
+
+# Models
+backend/trained_models/
+
+# Dataset
+backend/dataset/
+
+# Temp files
+backend/tmp_uploads/
+
+# Env
+.env
+
+# OS / misc
+.DS_Store
+Thumbs.db

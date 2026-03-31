@@ -1,0 +1,218 @@
+/* ─── SpectraQ — Bright Medical Theme ───────────────────────────────────── */
+:root {
+  /* Core palette */
+  --white:        #FFFFFF;
+  --off-white:    #F8FAFC;
+  --surface:      #F0F9FF;
+  --surface-2:    #E2EDF3;
+
+  /* Primary — medical teal */
+  --teal:         #0EA5A0;
+  --teal-dark:    #0B8580;
+  --teal-light:   #5ECFCB;
+  --teal-dim:     rgba(14,165,160,0.10);
+  --teal-border:  rgba(14,165,160,0.25);
+
+  /* Secondary — coral/skin tone */
+  --coral:        #E8614A;
+  --coral-light:  #F4957F;
+  --coral-dim:    rgba(232,97,74,0.10);
+
+  /* Quantum — indigo */
+  --indigo:       #6366F1;
+  --indigo-light: #818CF8;
+  --indigo-dim:   rgba(99,102,241,0.10);
+
+  /* Text */
+  --text-dark:    #0F172A;
+  --text-mid:     #334155;
+  --text-muted:   #64748B;
+  --text-light:   #94A3B8;
+
+  /* Risk */
+  --risk-vl:  #10B981;
+  --risk-l:   #84CC16;
+  --risk-m:   #F59E0B;
+  --risk-h:   #F97316;
+  --risk-vh:  #EF4444;
+
+  /* Backgrounds */
+  --bg:       #F8FAFC;
+  --bg-card:  #FFFFFF;
+  --bg-grad:  linear-gradient(145deg, #F0F9FF 0%, #F8FAFC 50%, #F0FDF4 100%);
+
+  /* Shadows */
+  --shadow-sm: 0 1px 4px rgba(15,23,42,0.06), 0 2px 8px rgba(14,165,160,0.08);
+  --shadow-md: 0 4px 16px rgba(15,23,42,0.08), 0 2px 8px rgba(14,165,160,0.10);
+  --shadow-lg: 0 8px 40px rgba(15,23,42,0.10), 0 4px 16px rgba(14,165,160,0.14);
+}
+
+/* ─── Reset & Base ───────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  color: var(--text-dark);
+  background: var(--bg-grad);
+  background-attachment: fixed;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Layout ─────────────────────────────────────────────────────────────── */
+.page-shell {
+  max-width: 1200px;
+  margin: 88px auto 48px;
+  padding: 0 20px;
+  animation: fadeInUp 0.4s ease both;
+}
+
+/* ─── Inputs ─────────────────────────────────────────────────────────────── */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  background: var(--white);
+  border: 1.5px solid var(--surface-2);
+  color: var(--text-dark);
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 100%;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  display: block;
+}
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-dim);
+}
+input[type="file"] {
+  background: var(--surface);
+  border: 1.5px solid var(--surface-2);
+  color: var(--text-mid);
+  border-radius: 10px;
+  padding: 9px 12px;
+  width: 100%;
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+  display: block;
+}
+input[type="file"]:hover { border-color: var(--teal-border); }
+input::placeholder { color: var(--text-light); }
+
+/* ─── Buttons ────────────────────────────────────────────────────────────── */
+button {
+  background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+  color: var(--white);
+  border: none;
+  border-radius: 10px;
+  padding: 11px 24px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  box-shadow: 0 2px 8px rgba(14,165,160,0.30);
+  letter-spacing: 0.2px;
+}
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(14,165,160,0.40);
+  filter: brightness(1.06);
+}
+button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(14,165,160,0.25);
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ─── Typography ─────────────────────────────────────────────────────────── */
+h1, h2, h3 { color: var(--text-dark); margin: 0 0 10px; font-weight: 700; }
+h1 { font-size: 2rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.15rem; }
+p  { margin: 6px 0; line-height: 1.65; color: var(--text-mid); }
+a  { color: var(--teal); text-decoration: none; transition: color 0.2s; }
+a:hover { color: var(--teal-dark); }
+
+/* ─── Utility: hover lift ────────────────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  cursor: default;
+}
+.hover-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ─── Metric cards ───────────────────────────────────────────────────────── */
+.metric-card {
+  background: var(--white);
+  border: 1.5px solid var(--surface-2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  text-align: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  cursor: default;
+}
+.metric-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--teal-border);
+}
+
+/* ─── Probability bars ───────────────────────────────────────────────────── */
+.prob-bar-track {
+  background: var(--surface);
+  border-radius: 6px;
+  height: 10px;
+  overflow: hidden;
+}
+.prob-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ─── Grid ───────────────────────────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+/* ─── Keyframe animations ────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideInRight {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.04); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+.fade-in-up    { animation: fadeInUp 0.4s ease both; }
+.slide-in-right { animation: slideInRight 0.4s ease both; }
+.float-anim    { animation: float 4s ease-in-out infinite; }

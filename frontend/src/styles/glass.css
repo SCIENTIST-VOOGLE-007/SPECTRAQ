@@ -1,0 +1,179 @@
+/* ─── SpectraQ — Glass / Component Styles (Bright Medical) ──────────────── */
+
+/* ─── Cards ──────────────────────────────────────────────────────────────── */
+.glass-card {
+  background: var(--white);
+  border-radius: 20px;
+  border: 1.5px solid rgba(14,165,160,0.14);
+  padding: 24px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-md);
+  transition: box-shadow 0.25s ease;
+}
+.glass-card:hover { box-shadow: var(--shadow-lg); }
+
+.neon-border {
+  box-shadow:
+    0 0 0 1.5px rgba(14,165,160,0.18),
+    var(--shadow-md);
+}
+
+/* ─── Navbar ─────────────────────────────────────────────────────────────── */
+.navbar {
+  position: fixed;
+  top: 10px;
+  left: 14px;
+  right: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  padding: 10px 24px;
+  background: rgba(255,255,255,0.94);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid rgba(14,165,160,0.18);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(14,165,160,0.10), 0 1px 4px rgba(15,23,42,0.06);
+  transition: box-shadow 0.2s ease;
+}
+.navbar:hover {
+  box-shadow: 0 6px 32px rgba(14,165,160,0.16), 0 2px 8px rgba(15,23,42,0.08);
+}
+
+.navbar-brand {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--teal-dark);
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.navbar-brand:hover { color: var(--teal); }
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.nav-links a {
+  color: var(--text-mid);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.15s ease;
+}
+.nav-links a:hover {
+  background: var(--teal-dim);
+  color: var(--teal-dark);
+  transform: translateY(-1px);
+}
+.nav-links a.active {
+  background: var(--teal-dim);
+  color: var(--teal-dark);
+  font-weight: 600;
+}
+
+/* ─── Animated background particles ─────────────────────────────────────── */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  border-radius: 50%;
+  position: absolute;
+  filter: blur(80px);
+}
+
+/* Light teal/coral/indigo blobs at low opacity */
+.p1 { width: 520px; height: 520px; background: rgba(14,165,160,0.09);  top: -8%;  left: -6%; }
+.p2 { width: 420px; height: 420px; background: rgba(99,102,241,0.08);  top: 48%;  left: 68%; }
+.p3 { width: 360px; height: 360px; background: rgba(232,97,74,0.07);   top: 28%;  left: 33%; }
+.p4 { width: 300px; height: 300px; background: rgba(14,165,160,0.07);  top: 72%;  left: 8%;  }
+
+/* ─── Images ─────────────────────────────────────────────────────────────── */
+.heatmap {
+  width: 100%;
+  max-width: 380px;
+  border-radius: 12px;
+  border: 2px solid var(--teal-border);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.heatmap:hover {
+  transform: scale(1.01);
+  box-shadow: var(--shadow-md);
+}
+
+.upload-preview {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 12px;
+  margin: 8px 0 10px;
+  display: block;
+  border: 2px solid var(--teal-border);
+  object-fit: cover;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+.upload-preview:hover { transform: scale(1.02); }
+
+/* ─── Risk Gauge ─────────────────────────────────────────────────────────── */
+.risk-gauge-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 0;
+  cursor: pointer;
+  position: relative;
+}
+
+.risk-gauge-svg {
+  overflow: visible;
+  filter: drop-shadow(0 4px 12px rgba(14,165,160,0.15));
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.risk-gauge-wrap:hover .risk-gauge-svg {
+  filter: drop-shadow(0 6px 20px rgba(14,165,160,0.28));
+}
+
+.risk-gauge-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text-dark);
+  text-align: center;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--surface); border-radius: 4px; }
+::-webkit-scrollbar-thumb { background: var(--teal-light); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+
+/* ─── Animations ─────────────────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0   rgba(14,165,160,0.40); }
+  70%  { box-shadow: 0 0 0 10px rgba(14,165,160,0.00); }
+  100% { box-shadow: 0 0 0 0   rgba(14,165,160,0.00); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+.fade-in-up { animation: fadeInUp 0.4s ease both; }
+.pulse-ring  { animation: pulse-ring 1.5s ease infinite; }
